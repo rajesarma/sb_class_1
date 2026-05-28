@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: demo
+    group: com.lakshmi
+
+server:
+  port: 9099
