@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: KrishnaApplication
+
+server:
+  port: 9099
+
+db:
+  record-length: 2
