@@ -1,4 +1,4 @@
-package com.krishna.demo.controller;
+package com.krishna.demo.misc;
 
 public interface Test {
   void test();

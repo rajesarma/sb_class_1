@@ -1,4 +1,4 @@
-package com.krishna.demo.controller;
+package com.krishna.demo.misc;
 
 public class TestImpl1 extends TestImpl implements Test, Test1 {
 

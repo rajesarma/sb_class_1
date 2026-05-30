@@ -1,4 +1,4 @@
-package com.krishna.demo.controller;
+package com.krishna.demo.misc;
 
 import java.util.ArrayList;
 import java.util.List;
