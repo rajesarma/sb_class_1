@@ -1,7 +1,11 @@
 package com.krishna.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Employee {
   private int id;
+
+//  @JsonProperty("empName")
   private String name;
   private int age;
 

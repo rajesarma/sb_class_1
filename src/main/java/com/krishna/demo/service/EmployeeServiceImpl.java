@@ -17,11 +17,18 @@ public class EmployeeServiceImpl implements EmployeeService {
 
   @Override
   public List<Employee> findAll() {
-    return List.of();
+    return employeeRepository.findAll();
   }
 
   @Override
   public Employee findById(Long id) {
+//    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
+    System.out.println("Employee Id :" + id);
+    return employeeRepository.findById(id);
+  }
+
+  @Override
+  public Employee findByIdV2(Long id) {
 //    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
     return employeeRepository.findById(id);
   }
@@ -32,7 +39,25 @@ public class EmployeeServiceImpl implements EmployeeService {
   }
 
   @Override
-  public void addEmployee(Employee employee) {
+  public Employee saveEmployee(Employee employee) {
+    System.out.println(employee.toString());
+    return employeeRepository.saveEmployee(employee);
+  }
 
+  @Override
+  public Employee updateEmployeeById(Long empId, Employee employee) {
+    System.out.println("Update employee for Id :" + empId);
+    System.out.println(employee.toString());
+    if (employee.getId() != empId) {
+      System.out.println("Update employee not matched with employee data :" + empId);
+      return null;
+    }
+    return employeeRepository.updateEmployeeById(empId, employee);
+  }
+
+  @Override
+  public Employee deleteEmployee(Long id) {
+    System.out.println("Employee Id for deletion :" + id);
+    return employeeRepository.deleteEmployee(id);
   }
 }

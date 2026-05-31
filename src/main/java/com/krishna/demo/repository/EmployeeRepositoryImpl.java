@@ -13,7 +13,16 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
 
   @Override
   public List<Employee> findAll() {
-    return List.of();
+    Employee employee1 = new Employee();
+    employee1.setId(1);
+    employee1.setName("Krishna1");
+    employee1.setAge(30);
+    Employee employee2 = new Employee();
+    employee2.setId(2);
+    employee2.setName("Krishna2");
+    employee2.setAge(35);
+
+    return List.of(employee1, employee2);
   }
 
   @Override
@@ -30,6 +39,21 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
 
   @Override
   public Employee findByName(String name) {
+    return null;
+  }
+
+  @Override
+  public Employee saveEmployee(Employee employee) {
+    return employee;
+  }
+
+  @Override
+  public Employee updateEmployeeById(Long id, Employee employee) {
+    return employee;
+  }
+
+  @Override
+  public Employee deleteEmployee(Long id) {
     return null;
   }
 }
