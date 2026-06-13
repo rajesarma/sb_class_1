@@ -1,19 +1,28 @@
 package com.krishna.demo.service;
 
 import com.krishna.demo.model.Employee;
-import com.krishna.demo.repository.EmployeeRepositoryImpl;
+import com.krishna.demo.repository.EmployeeRepository;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 @Service
+@Primary
 public class EmployeeServiceImpl implements EmployeeService {
 
-  private final EmployeeRepositoryImpl employeeRepository;
+//  @Autowired
+  private final EmployeeRepository employeeRepository;
 
-  public EmployeeServiceImpl(EmployeeRepositoryImpl employeeRepository) {
+  public EmployeeServiceImpl(EmployeeRepository employeeRepository) {
     System.out.println("EmployeeServiceImpl constructor called");
     this.employeeRepository = employeeRepository;
   }
+
+  /*@Autowired
+  public void setEmployeeRepository(EmployeeRepository employeeRepository) {
+    this.employeeRepository = employeeRepository;
+  }*/
 
   @Override
   public List<Employee> findAll() {

@@ -2,8 +2,12 @@ package com.krishna.demo.controller;
 
 
 import com.krishna.demo.model.Employee;
+import com.krishna.demo.repository.EmployeeRepositoryImpl;
+import com.krishna.demo.service.EmployeeService;
 import com.krishna.demo.service.EmployeeServiceImpl;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,12 +21,23 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/employee")
 public class EmployeeController {
 
-  private final EmployeeServiceImpl employeeService;
+  //  @Autowired
+  private final EmployeeService employeeService;
 
-  public EmployeeController(EmployeeServiceImpl employeeService) {
+  public EmployeeController(
+//      @Qualifier("employeeJdbcServiceImpl")
+      EmployeeService employeeService) {
     System.out.println("EmployeeController constructor called");
     this.employeeService = employeeService;
   }
+
+  /*private EmployeeService employeeService;
+
+  @Autowired
+  public void setEmployeeService(EmployeeService employeeService) {
+    System.out.println("Employee Setter called");
+    this.employeeService = employeeService;
+  }*/
 
   @GetMapping("/all")
   public List<Employee> getAllEmployees() {

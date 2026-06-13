@@ -14,7 +14,7 @@ public class Main {
       // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
       System.out.println("i = " + i);
     }*/
-    System.out.println(args[0]);
+//    System.out.println(args[0]);
 //    Employee.da = 10;
     Employee e1 = new Employee();
     e1.setId(1);
@@ -30,6 +30,11 @@ public class Main {
     e2.setName("Krishna");
 
     System.out.println(e2.getId() + " " + e2.getName() + " " + e2.getAge() + " " + e2.getSalary() + " " + Employee.da);
+
+//    EmployeeImplementor employeeImplementor = new EmployeeImplementor(e1);
+    EmployeeImplementor employeeImplementor = new EmployeeImplementor();
+    employeeImplementor.setEmployee(e1);
+    System.out.println("Employee Name :: " + employeeImplementor.getEmployeeName());
   }
 
 }
