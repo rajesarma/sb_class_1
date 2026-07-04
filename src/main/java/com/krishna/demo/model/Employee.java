@@ -1,19 +1,22 @@
 package com.krishna.demo.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
+@Data
+@Builder(toBuilder = true)
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class Employee {
   private int id;
-
-//  @JsonProperty("empName")
   private String name;
   private int age;
 
-  public Employee() {
-
-  }
-
-  public int getId() {
+  /*public int getId() {
     return id;
   }
 
@@ -35,14 +38,14 @@ public class Employee {
 
   public void setAge(int age) {
     this.age = age;
-  }
+  }*/
 
-  @Override
+  /*@Override
   public String toString() {
     return "Employee{" +
         "id=" + id +
         ", name='" + name + '\'' +
         ", age=" + age +
         '}';
-  }
+  }*/
 }

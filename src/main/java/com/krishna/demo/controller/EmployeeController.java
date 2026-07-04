@@ -1,13 +1,10 @@
 package com.krishna.demo.controller;
 
 
-import com.krishna.demo.model.Employee;
-import com.krishna.demo.repository.EmployeeRepositoryImpl;
+import com.krishna.demo.dto.EmployeeDto;
 import com.krishna.demo.service.EmployeeService;
-import com.krishna.demo.service.EmployeeServiceImpl;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,17 +16,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/employee")
+@RequiredArgsConstructor
 public class EmployeeController {
 
   //  @Autowired
-  private final EmployeeService employeeService;
+  private final EmployeeService employeeServiceImpl;
 
-  public EmployeeController(
+  /*public EmployeeController(
 //      @Qualifier("employeeJdbcServiceImpl")
       EmployeeService employeeService) {
     System.out.println("EmployeeController constructor called");
     this.employeeService = employeeService;
-  }
+  }*/
 
   /*private EmployeeService employeeService;
 
@@ -40,29 +38,29 @@ public class EmployeeController {
   }*/
 
   @GetMapping("/all")
-  public List<Employee> getAllEmployees() {
-    return employeeService.findAll();
+  public List<EmployeeDto> getAllEmployees() {
+    return employeeServiceImpl.findAll();
   }
 
   @GetMapping()
-  public Employee getEmployeeById(@RequestParam("empId") Long empId) {
-    return employeeService.findById(empId);
+  public EmployeeDto getEmployeeById(@RequestParam("empId") Long empId) {
+    return employeeServiceImpl.findById(empId);
   }
 
   @PostMapping()
-  public Employee createEmployee(@RequestBody Employee employee) {
-    return employeeService.saveEmployee(employee);
+  public EmployeeDto createEmployee(@RequestBody EmployeeDto employeeDto) {
+    return employeeServiceImpl.saveEmployee(employeeDto);
   }
 
   @PutMapping()
-  public Employee updateEmployeeById(@RequestParam("empId") Long empId,
-      @RequestBody Employee employee) {
-   return employeeService.updateEmployeeById(empId, employee);
+  public EmployeeDto updateEmployeeById(@RequestParam("empId") Long empId,
+      @RequestBody EmployeeDto employeeDto) {
+   return employeeServiceImpl.updateEmployeeById(empId, employeeDto);
   }
 
   @DeleteMapping()
-  public Employee deleteEmployeeById(@RequestParam("empId") Long empId) {
-    return employeeService.deleteEmployee(empId);
+  public EmployeeDto deleteEmployeeById(@RequestParam("empId") Long empId) {
+    return employeeServiceImpl.deleteEmployee(empId);
   }
 
 

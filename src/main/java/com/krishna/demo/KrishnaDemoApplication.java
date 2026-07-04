@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 
 @SpringBootApplication
-//@ComponentScan
+@ComponentScan
 //@ComponentScan(
 //    basePackages = {"com.krishna.demo", "test"}
 //    basePackageClasses = {

@@ -2,13 +2,23 @@ package com.krishna.demo.repository;
 
 import com.krishna.demo.model.Employee;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class EmployeeRepositoryImpl implements EmployeeRepository {
 
-  public EmployeeRepositoryImpl() {
+  private final Employee employee1;
+  private final Employee employee2;
+
+  public EmployeeRepositoryImpl(@Qualifier("employee50Bean")Employee employee1,
+      @Qualifier("employee100Bean")Employee employee2
+      ) {
     System.out.println("EmployeeRepositoryImpl constructor called");
+    this.employee1 = employee1;
+    this.employee2 = employee2;
+    System.out.println("Employee1 name :: " + this.employee1.getName());
+    System.out.println("Employee2 name :: " + this.employee2.getName());
   }
 
   @Override
@@ -34,7 +44,7 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
     if (id == 1 && employee.getId() == id) {
       return employee;
     }
-    return null;
+    return this.employee1;
   }
 
   @Override

@@ -1,18 +1,18 @@
 package com.krishna.demo.service;
 
-import com.krishna.demo.model.Employee;
+import com.krishna.demo.dto.EmployeeDto;
 import java.util.List;
 
 public interface EmployeeService {
 
-  Employee saveEmployee(Employee employee);
+  EmployeeDto saveEmployee(EmployeeDto employeeDto);
 
-  List<Employee> findAll();
-  Employee findById(Long id);
-  Employee findByIdV2(Long id);
-  Employee findByName(String name);
-  Employee updateEmployeeById(Long id, Employee employee);
-  Employee deleteEmployee(Long id);
+  List<EmployeeDto> findAll();
+  EmployeeDto findById(Long id);
+  EmployeeDto findByIdV2(Long id);
+  EmployeeDto findByName(String name);
+  EmployeeDto updateEmployeeById(Long id, EmployeeDto employeeDto);
+  EmployeeDto deleteEmployee(Long id);
 
 
 }

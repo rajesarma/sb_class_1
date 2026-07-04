@@ -1,14 +1,15 @@
 package com.krishna.demo.service;
 
+import com.krishna.demo.dto.EmployeeDto;
 import com.krishna.demo.model.Employee;
 import com.krishna.demo.repository.EmployeeRepository;
+import com.krishna.demo.utils.EmployeeConverterUtil;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 @Service
-@Primary
+//@Primary
 public class EmployeeServiceImpl implements EmployeeService {
 
 //  @Autowired
@@ -25,48 +26,60 @@ public class EmployeeServiceImpl implements EmployeeService {
   }*/
 
   @Override
-  public List<Employee> findAll() {
-    return employeeRepository.findAll();
+  public List<EmployeeDto> findAll() {
+    List<Employee> employees = employeeRepository.findAll();
+    return employees.stream()
+        .map(EmployeeConverterUtil::convert)
+        .toList();
   }
 
   @Override
-  public Employee findById(Long id) {
+  public EmployeeDto findById(Long id) {
 //    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
     System.out.println("Employee Id :" + id);
-    return employeeRepository.findById(id);
+    Employee employee = employeeRepository.findById(id);
+    return EmployeeConverterUtil.convert(employee);
   }
 
   @Override
-  public Employee findByIdV2(Long id) {
+  public EmployeeDto findByIdV2(Long id) {
 //    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
-    return employeeRepository.findById(id);
+    Employee employee = employeeRepository.findById(id);
+    return EmployeeConverterUtil.convert(employee);
   }
 
   @Override
-  public Employee findByName(String name) {
+  public EmployeeDto findByName(String name) {
     return null;
   }
 
   @Override
-  public Employee saveEmployee(Employee employee) {
-    System.out.println(employee.toString());
-    return employeeRepository.saveEmployee(employee);
+  public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
+    System.out.println(employeeDto.toString());
+//    return employeeRepository.saveEmployee(employee);
+    Employee employee = EmployeeConverterUtil.convert(employeeDto);
+    Employee savedEmployee = employeeRepository.saveEmployee(employee);
+    return EmployeeConverterUtil.convert(savedEmployee);
   }
 
   @Override
-  public Employee updateEmployeeById(Long empId, Employee employee) {
+  public EmployeeDto updateEmployeeById(Long empId, EmployeeDto employeeDto) {
     System.out.println("Update employee for Id :" + empId);
-    System.out.println(employee.toString());
-    if (employee.getId() != empId) {
+    System.out.println(employeeDto.toString());
+    if (employeeDto.getId() != empId) {
       System.out.println("Update employee not matched with employee data :" + empId);
       return null;
     }
-    return employeeRepository.updateEmployeeById(empId, employee);
+    Employee employee = EmployeeConverterUtil.convert(employeeDto);
+    Employee updatedEmployee = employeeRepository.updateEmployeeById(empId, employee);
+    return EmployeeConverterUtil.convert(updatedEmployee);
   }
 
   @Override
-  public Employee deleteEmployee(Long id) {
+  public EmployeeDto deleteEmployee(Long id) {
     System.out.println("Employee Id for deletion :" + id);
-    return employeeRepository.deleteEmployee(id);
+
+    Employee employee = employeeRepository.deleteEmployee(id);
+    return EmployeeConverterUtil.convert(employee);
   }
 }

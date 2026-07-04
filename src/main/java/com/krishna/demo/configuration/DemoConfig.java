@@ -1,12 +1,27 @@
 package com.krishna.demo.configuration;
 
+import com.krishna.demo.model.Employee;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class DemoConfig {
   
-  /*@Bean
-  public TypeExcludeFilter excludeFilter() {
-    return new TypeExcludeFilter();
-  }*/
+  @Bean
+  public Employee employee100Bean() {
+    Employee employee = new Employee();
+    employee.setId(100);
+    employee.setName("Krishna100");
+    employee.setAge(100);
+    return employee;
+  }
+
+  @Bean
+  public Employee employee50Bean() {
+    Employee employee = new Employee();
+    employee.setId(50);
+    employee.setName("Krishna50");
+    employee.setAge(50);
+    return employee;
+  }
 }
