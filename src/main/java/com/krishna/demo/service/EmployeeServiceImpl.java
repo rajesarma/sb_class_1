@@ -5,25 +5,16 @@ import com.krishna.demo.model.Employee;
 import com.krishna.demo.repository.EmployeeRepository;
 import com.krishna.demo.utils.EmployeeConverterUtil;
 import java.util.List;
-import org.springframework.context.annotation.Primary;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
-//@Primary
+@RequiredArgsConstructor
 public class EmployeeServiceImpl implements EmployeeService {
 
-//  @Autowired
   private final EmployeeRepository employeeRepository;
-
-  public EmployeeServiceImpl(EmployeeRepository employeeRepository) {
-    System.out.println("EmployeeServiceImpl constructor called");
-    this.employeeRepository = employeeRepository;
-  }
-
-  /*@Autowired
-  public void setEmployeeRepository(EmployeeRepository employeeRepository) {
-    this.employeeRepository = employeeRepository;
-  }*/
 
   @Override
   public List<EmployeeDto> findAll() {
@@ -35,15 +26,13 @@ public class EmployeeServiceImpl implements EmployeeService {
 
   @Override
   public EmployeeDto findById(Long id) {
-//    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
-    System.out.println("Employee Id :" + id);
+    log.info("Employee Id : {}", id);
     Employee employee = employeeRepository.findById(id);
     return EmployeeConverterUtil.convert(employee);
   }
 
   @Override
   public EmployeeDto findByIdV2(Long id) {
-//    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
     Employee employee = employeeRepository.findById(id);
     return EmployeeConverterUtil.convert(employee);
   }
@@ -55,8 +44,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
   @Override
   public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
-    System.out.println(employeeDto.toString());
-//    return employeeRepository.saveEmployee(employee);
+    log.info("Employee Data : {}", employeeDto);
     Employee employee = EmployeeConverterUtil.convert(employeeDto);
     Employee savedEmployee = employeeRepository.saveEmployee(employee);
     return EmployeeConverterUtil.convert(savedEmployee);
@@ -64,10 +52,10 @@ public class EmployeeServiceImpl implements EmployeeService {
 
   @Override
   public EmployeeDto updateEmployeeById(Long empId, EmployeeDto employeeDto) {
-    System.out.println("Update employee for Id :" + empId);
-    System.out.println(employeeDto.toString());
-    if (employeeDto.getId() != empId) {
-      System.out.println("Update employee not matched with employee data :" + empId);
+    log.info("Update employee for Id : {}", empId);
+    log.info("Employee Data for update: {}", employeeDto);
+    if (!employeeDto.getId().equals(empId)) {
+      log.info("Update employee not matched with employee data : {}", empId);
       return null;
     }
     Employee employee = EmployeeConverterUtil.convert(employeeDto);
@@ -77,7 +65,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
   @Override
   public EmployeeDto deleteEmployee(Long id) {
-    System.out.println("Employee Id for deletion :" + id);
+    log.info("Employee Id for deletion : {}", id);
 
     Employee employee = employeeRepository.deleteEmployee(id);
     return EmployeeConverterUtil.convert(employee);

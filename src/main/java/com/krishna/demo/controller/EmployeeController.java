@@ -18,24 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/employee")
 @RequiredArgsConstructor
 public class EmployeeController {
-
-  //  @Autowired
   private final EmployeeService employeeServiceImpl;
-
-  /*public EmployeeController(
-//      @Qualifier("employeeJdbcServiceImpl")
-      EmployeeService employeeService) {
-    System.out.println("EmployeeController constructor called");
-    this.employeeService = employeeService;
-  }*/
-
-  /*private EmployeeService employeeService;
-
-  @Autowired
-  public void setEmployeeService(EmployeeService employeeService) {
-    System.out.println("Employee Setter called");
-    this.employeeService = employeeService;
-  }*/
 
   @GetMapping("/all")
   public List<EmployeeDto> getAllEmployees() {
@@ -62,19 +45,4 @@ public class EmployeeController {
   public EmployeeDto deleteEmployeeById(@RequestParam("empId") Long empId) {
     return employeeServiceImpl.deleteEmployee(empId);
   }
-
-
- /* public static void main(String[] args) {
-    EmployeeRepositoryImpl employeeRepository = new EmployeeRepositoryImpl();
-    EmployeeServiceImpl employeeServiceImpl = new EmployeeServiceImpl(employeeRepository);
-//    EmployeeController employeeController = new EmployeeController(employeeServiceImpl);
-
-//    EmployeeServiceImpl employeeServiceImpl = new EmployeeServiceImpl();
-
-    Employee empl = employeeServiceImpl.findById(2L);
-    System.out.println(empl);
-  }*/
-  
-
-
 }

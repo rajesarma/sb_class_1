@@ -1,5 +1,7 @@
 package com.krishna.demo.model;
 
+import java.io.Serial;
+import java.io.Serializable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,41 +13,10 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class Employee {
-  private int id;
+public class Employee implements Serializable {
+  @Serial
+  private static final long serialVersionUID = 1L;
+  private long id;
   private String name;
   private int age;
-
-  /*public int getId() {
-    return id;
-  }
-
-  public void setId(int id) {
-    this.id = id;
-  }
-
-  public String getName() {
-    return name;
-  }
-
-  public void setName(String name) {
-    this.name = name;
-  }
-
-  public int getAge() {
-    return age;
-  }
-
-  public void setAge(int age) {
-    this.age = age;
-  }*/
-
-  /*@Override
-  public String toString() {
-    return "Employee{" +
-        "id=" + id +
-        ", name='" + name + '\'' +
-        ", age=" + age +
-        '}';
-  }*/
 }

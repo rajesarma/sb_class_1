@@ -1,5 +1,10 @@
 package com.krishna.demo.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.Serial;
+import java.io.Serializable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,17 +16,15 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class EmployeeDto {
-  private int id;
-  private String empName;
-  private int age;
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class EmployeeDto implements Serializable {
 
-  /*@Override
-  public String toString() {
-    return "Employee{" +
-        "id=" + id +
-        ", name='" + empName + '\'' +
-        ", age=" + age +
-        '}';
-  }*/
+  @Serial
+  private static final long serialVersionUID = 1L;
+
+  private Long id;
+  @JsonProperty("empName")
+  private String name;
+  private Integer age;
 }
