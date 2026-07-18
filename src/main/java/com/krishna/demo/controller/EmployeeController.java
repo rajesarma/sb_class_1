@@ -5,8 +5,11 @@ import com.krishna.demo.dto.EmployeeDto;
 import com.krishna.demo.dto.EmployeeResponse;
 import com.krishna.demo.service.EmployeeService;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -44,17 +47,22 @@ public class EmployeeController {
     log.info("Employee details for employee id: {}", empId);
     EmployeeDto employeeDto;
 
+    Optional<EmployeeDto> employeeDtoOptional;
     EmployeeResponse employeeResponse = EmployeeResponse.builder().build();
 
     try {
-      employeeDto = employeeServiceImpl.findById(empId);
+      employeeDtoOptional = employeeServiceImpl.getById(empId);
     } catch (Exception e) {
       log.error("Employee not found for employee id: {}", empId);
       employeeResponse.setError("Internal server error :: " + e.getMessage());
       return ResponseEntity.internalServerError().body(employeeResponse);
     }
 
-    employeeResponse.setEmployees(List.of(employeeDto));
+    if (employeeDtoOptional.isEmpty()) {
+      return ResponseEntity.noContent().build();
+    }
+
+    employeeResponse.setEmployees(List.of(employeeDtoOptional.get()));
     employeeResponse.setMessage("Single employee details");
     return ResponseEntity.ok(employeeResponse);
   }
@@ -62,18 +70,27 @@ public class EmployeeController {
   @GetMapping("/{empId}")
   public ResponseEntity<EmployeeResponse> getEmployeeById(@PathVariable Long empId) {
 
-    EmployeeDto employeeDto = employeeServiceImpl.findById(empId);
-    /*return EmployeeResponse.builder()
-        .employee(employeeDto)
-        .build();*/
+    Optional<EmployeeDto> employeeDtoOptional;
+    EmployeeResponse employeeResponse = EmployeeResponse.builder().build();
+    try {
+      employeeDtoOptional = employeeServiceImpl.getById(empId);
+    } catch (Exception e) {
+      log.error("Employee not found for employee id: {}", empId);
+      employeeResponse.setError("Internal server error :: " + e.getMessage());
+      return ResponseEntity.internalServerError().body(employeeResponse);
+    }
 
-    EmployeeResponse employeeResponse = EmployeeResponse.builder()
-        .employees(List.of(employeeDto))
-        .message("Single employee details")
-        .build();
+//    no employee found -> 204
+    if (employeeDtoOptional.isEmpty()) {
+      var headers = new HttpHeaders();
+      headers.add("message", "No Data Found");
+      return new ResponseEntity<>(employeeResponse, headers, HttpStatus.NO_CONTENT);
+//      return ResponseEntity.noContent().build();
+    }
 
+    employeeResponse.setEmployees(List.of(employeeDtoOptional.get()));
+    employeeResponse.setMessage("Single employee details");
     return ResponseEntity.ok(employeeResponse);
-
   }
 
   @GetMapping("/{empId}/accounts")
@@ -83,8 +100,20 @@ public class EmployeeController {
   }
 
   @PostMapping()
-  public EmployeeDto createEmployee(@RequestBody EmployeeDto employeeDto) {
-    return employeeServiceImpl.saveEmployee(employeeDto);
+  public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeDto employeeDto) {
+    EmployeeResponse employeeResponse = EmployeeResponse.builder().build();
+    try {
+      employeeDto = employeeServiceImpl.saveEmployee(employeeDto);
+    } catch (Exception e) {
+      log.error("Employee not saved");
+      employeeResponse.setError("Internal server error :: " + e.getMessage());
+      return ResponseEntity.internalServerError().body(employeeResponse);
+    }
+
+    employeeResponse.setEmployees(List.of(employeeDto));
+    employeeResponse.setMessage("Employee saved successfully");
+
+    return new ResponseEntity<>(employeeResponse, HttpStatus.CREATED);
   }
 
   @PutMapping()

@@ -5,6 +5,7 @@ import com.krishna.demo.model.Employee;
 import com.krishna.demo.repository.EmployeeRepository;
 import com.krishna.demo.utils.EmployeeConverterUtil;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,10 +26,11 @@ public class EmployeeJdbcServiceImpl implements EmployeeService {
   }
 
   @Override
-  public EmployeeDto findById(Long id) {
+  public Optional<EmployeeDto> getById(Long id) {
     log.info("Employee Id : {}", id);
     Employee employee = employeeRepository.findById(id);
-    return EmployeeConverterUtil.convert(employee);
+//    return EmployeeConverterUtil.convert(employee);
+    return Optional.ofNullable(EmployeeConverterUtil.convert(employee));
   }
 
   @Override

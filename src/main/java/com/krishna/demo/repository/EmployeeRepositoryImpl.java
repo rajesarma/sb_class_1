@@ -13,12 +13,23 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
     employee1.setId(1);
     employee1.setName("Krishna1");
     employee1.setAge(30);
+
     Employee employee2 = new Employee();
     employee2.setId(2);
     employee2.setName("Krishna2");
     employee2.setAge(35);
 
-    return List.of(employee1, employee2);
+    Employee employee3 = new Employee();
+    employee2.setId(3);
+    employee2.setName("Krishna3");
+    employee2.setAge(36);
+
+    Employee employee4 = new Employee();
+    employee2.setId(4);
+    employee2.setName("Krishna4");
+    employee2.setAge(36);
+
+    return List.of(employee1, employee2, employee3, employee4);
   }
 
   @Override
