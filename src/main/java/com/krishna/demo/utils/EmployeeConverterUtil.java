@@ -7,7 +7,7 @@ public class EmployeeConverterUtil {
 
   public static Employee convert(EmployeeDto employeeDto) {
     return Employee.builder()
-        .id(employeeDto.getId())
+        .id(employeeDto.getId() == null ? 0 : employeeDto.getId())
         .name(employeeDto.getName())
         .age(employeeDto.getAge())
         .build();

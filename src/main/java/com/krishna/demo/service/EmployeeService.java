@@ -12,8 +12,8 @@ public interface EmployeeService {
   Optional<EmployeeDto> getById(Long id);
   EmployeeDto findByIdV2(Long id);
   EmployeeDto findByName(String name);
-  EmployeeDto updateEmployeeById(Long id, EmployeeDto employeeDto);
-  EmployeeDto deleteEmployee(Long id);
+  Optional<EmployeeDto> updateEmployeeById(Long id, EmployeeDto employeeDto);
+  Optional<EmployeeDto> deleteEmployee(Long id);
 
 
 }

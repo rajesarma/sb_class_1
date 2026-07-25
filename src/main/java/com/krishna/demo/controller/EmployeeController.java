@@ -3,6 +3,7 @@ package com.krishna.demo.controller;
 
 import com.krishna.demo.dto.EmployeeDto;
 import com.krishna.demo.dto.EmployeeResponse;
+import com.krishna.demo.exception.InvalidDataException;
 import com.krishna.demo.service.EmployeeService;
 import java.util.List;
 import java.util.Optional;
@@ -104,6 +105,10 @@ public class EmployeeController {
     EmployeeResponse employeeResponse = EmployeeResponse.builder().build();
     try {
       employeeDto = employeeServiceImpl.saveEmployee(employeeDto);
+    } catch (InvalidDataException e) {
+      log.error("Employee not saved");
+      employeeResponse.setError("Because of bad data, Employee not saved :: " + e.getMessage());
+      return ResponseEntity.badRequest().body(employeeResponse);
     } catch (Exception e) {
       log.error("Employee not saved");
       employeeResponse.setError("Internal server error :: " + e.getMessage());
@@ -117,13 +122,56 @@ public class EmployeeController {
   }
 
   @PutMapping()
-  public EmployeeDto updateEmployeeById(@RequestParam("empId") Long empId,
+  public ResponseEntity<EmployeeResponse> updateEmployeeById(@RequestParam("empId") Long empId,
       @RequestBody EmployeeDto employeeDto) {
-   return employeeServiceImpl.updateEmployeeById(empId, employeeDto);
+    EmployeeResponse employeeResponse = EmployeeResponse.builder().build();
+    Optional<EmployeeDto> employeeDtoOptional;
+    try {
+      employeeDtoOptional = employeeServiceImpl.updateEmployeeById(empId, employeeDto);
+    } catch (InvalidDataException e) {
+      log.error("Employee not saved");
+      employeeResponse.setError("Because of bad data, Employee not saved :: " + e.getMessage());
+      return ResponseEntity.badRequest().body(employeeResponse);
+    } catch (Exception e) {
+      log.error("Employee not saved");
+      employeeResponse.setError("Internal server error :: " + e.getMessage());
+      return ResponseEntity.internalServerError().body(employeeResponse);
+    }
+
+    //    no employee found -> 204
+    if (employeeDtoOptional.isEmpty()) {
+      var headers = new HttpHeaders();
+      headers.add("message", "No Data Found");
+      return new ResponseEntity<>(employeeResponse, headers, HttpStatus.NO_CONTENT);
+    }
+
+    employeeResponse.setEmployees(List.of(employeeDtoOptional.get()));
+    employeeResponse.setMessage("Updated employee details");
+    return ResponseEntity.ok(employeeResponse);
   }
 
   @DeleteMapping()
-  public EmployeeDto deleteEmployeeById(@RequestParam("empId") Long empId) {
-    return employeeServiceImpl.deleteEmployee(empId);
+  public ResponseEntity<EmployeeResponse> deleteEmployeeById(@RequestParam("empId") Long empId) {
+    EmployeeResponse employeeResponse = EmployeeResponse.builder().build();
+    Optional<EmployeeDto> employeeDtoOptional;
+    try {
+      employeeDtoOptional = employeeServiceImpl.deleteEmployee(empId);
+    } catch (InvalidDataException e) {
+      log.error("Employee not deleted");
+      employeeResponse.setError("Because of bad data, Employee not deleted :: " + e.getMessage());
+      return ResponseEntity.badRequest().body(employeeResponse);
+    } catch (RuntimeException e) {
+      log.error("Employee not saved");
+      employeeResponse.setError("Internal server error :: " + e.getMessage());
+      return ResponseEntity.internalServerError().body(employeeResponse);
+    }
+
+    if (employeeDtoOptional.isEmpty()) {
+      var headers = new HttpHeaders();
+      headers.add("message", "Employee Deleted");
+      return new ResponseEntity<>(employeeResponse, headers, HttpStatus.NO_CONTENT);
+    }
+    employeeResponse.setMessage("Deleted employee details");
+    return ResponseEntity.ok(employeeResponse);
   }
 }

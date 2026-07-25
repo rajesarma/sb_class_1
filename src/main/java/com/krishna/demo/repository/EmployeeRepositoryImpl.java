@@ -51,12 +51,18 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
 
   @Override
   public Employee saveEmployee(Employee employee) {
+    if (employee.getId() == 0) {
+      throw new RuntimeException("Employee not saved");
+    }
     return employee;
   }
 
   @Override
   public Employee updateEmployeeById(Long id, Employee employee) {
-    return employee;
+    if (id == 1 && employee.getId() == id) {
+      return employee;
+    }
+    return null;
   }
 
   @Override

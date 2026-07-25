@@ -1,6 +1,7 @@
 package com.krishna.demo.service;
 
 import com.krishna.demo.dto.EmployeeDto;
+import com.krishna.demo.exception.InvalidDataException;
 import com.krishna.demo.model.Employee;
 import com.krishna.demo.repository.EmployeeRepository;
 import com.krishna.demo.utils.EmployeeConverterUtil;
@@ -8,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -54,22 +56,40 @@ public class EmployeeJdbcServiceImpl implements EmployeeService {
   }
 
   @Override
-  public EmployeeDto updateEmployeeById(Long empId, EmployeeDto employeeDto) {
+  public Optional<EmployeeDto> updateEmployeeById(Long empId, EmployeeDto employeeDto) {
     log.info("Update employee for Id : {}", empId);
     log.info("Employee Data for update: {}", employeeDto);
-    if (employeeDto.getId() != empId) {
+
+    if (!employeeDto.getId().equals(empId)) {
       log.info("Update employee not matched with employee data : {}", empId);
-      return null;
+      return Optional.empty();
     }
-    Employee employee = EmployeeConverterUtil.convert(employeeDto);
-    Employee updatedEmployee = employeeRepository.updateEmployeeById(empId, employee);
-    return EmployeeConverterUtil.convert(updatedEmployee);
+
+    Employee existingEmployee = employeeRepository.findById(empId);
+    if (existingEmployee.getId() == 0) {
+      return Optional.empty();
+    }
+    BeanUtils.copyProperties(employeeDto, existingEmployee);
+    Employee updatedEmployee = employeeRepository.saveEmployee(existingEmployee);
+
+    BeanUtils.copyProperties(updatedEmployee, employeeDto);
+    return Optional.of(employeeDto);
   }
 
   @Override
-  public EmployeeDto deleteEmployee(Long id) {
-    log.info("Employee Id for deletion : {}", id);
-    Employee employee = employeeRepository.deleteEmployee(id);
-    return EmployeeConverterUtil.convert(employee);
+  public Optional<EmployeeDto> deleteEmployee(Long empId) {
+    log.info("Employee Id for deletion : {}", empId);
+
+    Employee existingEmployee = employeeRepository.findById(empId);
+    if (existingEmployee.getId() == 0) {
+      throw new InvalidDataException("Employee not found for this ID");
+    }
+    try {
+      employeeRepository.deleteEmployee(empId);
+    } catch (RuntimeException e) { //TODO Exception handling for SQL
+      log.error("Employee not Deleted");
+      throw new RuntimeException(e.getMessage());
+    }
+    return Optional.empty();
   }
 }

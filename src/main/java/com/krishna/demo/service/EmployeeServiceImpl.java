@@ -1,18 +1,17 @@
 package com.krishna.demo.service;
 
 import com.krishna.demo.dto.EmployeeDto;
+import com.krishna.demo.exception.InvalidDataException;
 import com.krishna.demo.model.Employee;
 import com.krishna.demo.repository.EmployeeRepository;
 import com.krishna.demo.utils.EmployeeConverterUtil;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
-import org.springframework.util.SerializationUtils;
 
 @Slf4j
 @Service
@@ -75,41 +74,60 @@ public class EmployeeServiceImpl implements EmployeeService {
     return null;
   }
 
+  // TODO Transactional
   @Override
   public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
     log.info("Employee Data : {}", employeeDto);
-//    Employee employee = EmployeeConverterUtil.convert(employeeDto);
-
-    Employee employee = new Employee();
-    BeanUtils.copyProperties(employeeDto, employee);
-
-    Employee savedEmployee = employeeRepository.saveEmployee(employee);
-
+    Employee employee = EmployeeConverterUtil.convert(employeeDto);
+//    BeanUtils.copyProperties(employeeDto, employee);
+    Employee savedEmployee;
+    try {
+      savedEmployee = employeeRepository.saveEmployee(employee);
+    } catch (RuntimeException e) { //TODO Exception handling for SQL
+      log.error("Employee not saved");
+      throw new InvalidDataException(e.getMessage());
+    }
     EmployeeDto savedEmployeeDto = new EmployeeDto();
     BeanUtils.copyProperties(savedEmployee, savedEmployeeDto);
-
-//    return EmployeeConverterUtil.convert(savedEmployee);
     return savedEmployeeDto;
   }
 
   @Override
-  public EmployeeDto updateEmployeeById(Long empId, EmployeeDto employeeDto) {
+  public Optional<EmployeeDto> updateEmployeeById(Long empId, EmployeeDto employeeDto) {
     log.info("Update employee for Id : {}", empId);
     log.info("Employee Data for update: {}", employeeDto);
+
     if (!employeeDto.getId().equals(empId)) {
       log.info("Update employee not matched with employee data : {}", empId);
-      return null;
+      return Optional.empty();
     }
-    Employee employee = EmployeeConverterUtil.convert(employeeDto);
-    Employee updatedEmployee = employeeRepository.updateEmployeeById(empId, employee);
-    return EmployeeConverterUtil.convert(updatedEmployee);
+
+    Employee existingEmployee = employeeRepository.findById(empId);
+    if (existingEmployee.getId() == 0) {
+      return Optional.empty();
+    }
+    BeanUtils.copyProperties(employeeDto, existingEmployee);
+    Employee updatedEmployee = employeeRepository.saveEmployee(existingEmployee);
+
+    BeanUtils.copyProperties(updatedEmployee, employeeDto);
+    return Optional.of(employeeDto);
   }
 
   @Override
-  public EmployeeDto deleteEmployee(Long id) {
-    log.info("Employee Id for deletion : {}", id);
+  public Optional<EmployeeDto> deleteEmployee(Long empId) {
+    log.info("Employee Id for deletion : {}", empId);
 
-    Employee employee = employeeRepository.deleteEmployee(id);
-    return EmployeeConverterUtil.convert(employee);
+    Employee existingEmployee = employeeRepository.findById(empId);
+    if (existingEmployee.getId() == 0) {
+      throw new InvalidDataException("Employee not found for this ID");
+    }
+    try {
+      employeeRepository.deleteEmployee(empId);
+    } catch (RuntimeException e) { //TODO Exception handling for SQL
+      log.error("Employee not Deleted");
+      throw new RuntimeException(e.getMessage());
+    }
+    log.info("Employee Deleted for id :: {}", empId);
+    return Optional.empty();
   }
 }
