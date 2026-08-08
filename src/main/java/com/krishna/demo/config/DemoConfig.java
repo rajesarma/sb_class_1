@@ -1,7 +1,5 @@
-package com.krishna.demo.configuration;
+package com.krishna.demo.config;
 
-import com.krishna.demo.model.Employee;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
