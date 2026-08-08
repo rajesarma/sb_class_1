@@ -7,10 +7,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class DemoConfig {
   
-  @Bean
+  /*@Bean
   public Employee employee100Bean() {
     Employee employee = new Employee();
-    employee.setId(100);
+    employee.setId(100L);
     employee.setName("Krishna100");
     employee.setAge(100);
     return employee;
@@ -19,9 +19,9 @@ public class DemoConfig {
   @Bean
   public Employee employee50Bean() {
     Employee employee = new Employee();
-    employee.setId(50);
+    employee.setId(50L);
     employee.setName("Krishna50");
     employee.setAge(50);
     return employee;
-  }
+  }*/
 }

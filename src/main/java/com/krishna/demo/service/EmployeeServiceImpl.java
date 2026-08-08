@@ -26,7 +26,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     List<EmployeeDto> employeeDtos =
         employees.stream()
             .filter(Objects::nonNull)
-            .filter(emp -> (emp.getId() / 2 == 0))
+//            .filter(emp -> emp.getId() != null)
+//            .filter(emp -> (emp.getId() / 2 == 0))
             //        .map(emp -> EmployeeConverterUtil.convert(emp))
             .map(EmployeeConverterUtil::convert)
 //            .collect(Collectors.toList());
@@ -42,9 +43,14 @@ public class EmployeeServiceImpl implements EmployeeService {
   @Override
   public Optional<EmployeeDto> getById(Long id) {
     log.info("Employee Id : {}", id);
-    Employee employee = employeeRepository.findById(id);
+    Optional<Employee> employeeOptional = employeeRepository.findById(id);
 
-    if (Objects.isNull(employee) || employee.getId() == 0) {
+    if (employeeOptional.isEmpty()) {
+      return Optional.empty();
+    }
+
+    Employee employee = employeeOptional.get();
+    if (employee.getId() == 0) {
       return Optional.empty();
     }
 
@@ -65,7 +71,19 @@ public class EmployeeServiceImpl implements EmployeeService {
 
   @Override
   public EmployeeDto findByIdV2(Long id) {
-    Employee employee = employeeRepository.findById(id);
+//    Employee employee = employeeRepository.findById(id);
+
+    Optional<Employee> employeeOptional = employeeRepository.findById(id);
+
+    if (employeeOptional.isEmpty()) {
+      return null;
+    }
+
+    Employee employee = employeeOptional.get();
+    if (employee.getId() == 0) {
+      return null;
+    }
+
     return EmployeeConverterUtil.convert(employee);
   }
 
@@ -82,7 +100,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 //    BeanUtils.copyProperties(employeeDto, employee);
     Employee savedEmployee;
     try {
-      savedEmployee = employeeRepository.saveEmployee(employee);
+      savedEmployee = employeeRepository.save(employee);
     } catch (RuntimeException e) { //TODO Exception handling for SQL
       log.error("Employee not saved");
       throw new InvalidDataException(e.getMessage());
@@ -102,12 +120,21 @@ public class EmployeeServiceImpl implements EmployeeService {
       return Optional.empty();
     }
 
-    Employee existingEmployee = employeeRepository.findById(empId);
+//    Employee existingEmployee = employeeRepository.findById(empId);
+
+    Optional<Employee> employeeOptional = employeeRepository.findById(empId);
+
+    if (employeeOptional.isEmpty()) {
+      return Optional.empty();
+    }
+
+    Employee existingEmployee = employeeOptional.get();
     if (existingEmployee.getId() == 0) {
       return Optional.empty();
     }
+
     BeanUtils.copyProperties(employeeDto, existingEmployee);
-    Employee updatedEmployee = employeeRepository.saveEmployee(existingEmployee);
+    Employee updatedEmployee = employeeRepository.save(existingEmployee);
 
     BeanUtils.copyProperties(updatedEmployee, employeeDto);
     return Optional.of(employeeDto);
@@ -117,12 +144,27 @@ public class EmployeeServiceImpl implements EmployeeService {
   public Optional<EmployeeDto> deleteEmployee(Long empId) {
     log.info("Employee Id for deletion : {}", empId);
 
-    Employee existingEmployee = employeeRepository.findById(empId);
+//    Employee existingEmployee = employeeRepository.findById(empId);
+
+    Optional<Employee> employeeOptional = employeeRepository.findById(empId);
+
+    if (employeeOptional.isEmpty()) {
+      return Optional.empty();
+    }
+
+    Employee existingEmployee = employeeOptional.get();
+    if (existingEmployee.getId() == 0) {
+      return Optional.empty();
+    }
+
     if (existingEmployee.getId() == 0) {
       throw new InvalidDataException("Employee not found for this ID");
     }
     try {
-      employeeRepository.deleteEmployee(empId);
+//      employeeRepository.deleteEmployee(empId);
+      employeeRepository.deleteById(empId);
+//      employeeRepository.delete(employeeOptional.get());
+//      employeeRepository.delete(existingEmployee);
     } catch (RuntimeException e) { //TODO Exception handling for SQL
       log.error("Employee not Deleted");
       throw new RuntimeException(e.getMessage());
