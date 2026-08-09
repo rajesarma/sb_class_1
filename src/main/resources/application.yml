@@ -31,7 +31,4 @@ spring:
 #    allow-circular-references: true
 
 server:
-  port: 9099
-
-db:
-  record-length: 2
+  port: 9098

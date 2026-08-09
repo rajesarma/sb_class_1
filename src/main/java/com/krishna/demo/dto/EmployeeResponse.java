@@ -24,6 +24,7 @@ public class EmployeeResponse implements Serializable {
   private List<EmployeeDto> employees;
   private EmployeeDto employee;
   private String message;
+  private Integer recordLength;
   private String error;
 
 }

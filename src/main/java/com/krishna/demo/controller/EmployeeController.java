@@ -35,6 +35,7 @@ public class EmployeeController {
 
     EmployeeResponse employeeResponse = EmployeeResponse.builder()
         .employees(employeeDtoList)
+        .recordLength(employeeDtoList.size())
         .message("Multiple employee details")
         .build();
 
@@ -64,6 +65,7 @@ public class EmployeeController {
     }
 
     employeeResponse.setEmployees(List.of(employeeDtoOptional.get()));
+    employeeResponse.setRecordLength(1);
     employeeResponse.setMessage("Single employee details");
     return ResponseEntity.ok(employeeResponse);
   }
@@ -90,6 +92,7 @@ public class EmployeeController {
     }
 
     employeeResponse.setEmployees(List.of(employeeDtoOptional.get()));
+    employeeResponse.setRecordLength(1);
     employeeResponse.setMessage("Single employee details");
     return ResponseEntity.ok(employeeResponse);
   }
@@ -146,6 +149,7 @@ public class EmployeeController {
     }
 
     employeeResponse.setEmployees(List.of(employeeDtoOptional.get()));
+    employeeResponse.setRecordLength(1);
     employeeResponse.setMessage("Updated employee details");
     return ResponseEntity.ok(employeeResponse);
   }

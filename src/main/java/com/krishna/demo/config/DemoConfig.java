@@ -1,18 +1,26 @@
 package com.krishna.demo.config;
 
+import com.krishna.demo.model.Employee;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class DemoConfig {
-  
-  /*@Bean
+
+  @Value("${emp.age:30}")
+  private Integer age;
+
+  @Bean
   public Employee employee100Bean() {
     Employee employee = new Employee();
     employee.setId(100L);
     employee.setName("Krishna100");
-    employee.setAge(100);
+    employee.setAge(age);
     return employee;
   }
+
+  /*
 
   @Bean
   public Employee employee50Bean() {

@@ -2,6 +2,7 @@ package com.krishna.demo.controller;
 
 
 import com.krishna.demo.model.Employee;
+import com.krishna.demo.service.EmployeeService;
 import com.krishna.demo.service.EmployeeServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,9 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v2/employee")
 public class EmployeeControllerV2 {
 
-  private final EmployeeServiceImpl employeeService;
+  private final EmployeeService employeeService;
 
-  public EmployeeControllerV2(EmployeeServiceImpl employeeService) {
+  public EmployeeControllerV2(EmployeeService employeeService) {
     log.info("EmployeeController constructor called");
     this.employeeService = employeeService;
   }

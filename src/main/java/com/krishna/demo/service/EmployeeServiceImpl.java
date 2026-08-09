@@ -11,12 +11,18 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@Profile("dev")
 public class EmployeeServiceImpl implements EmployeeService {
+
+  @Value("${db.record-length:5}")
+  private Integer recordLength;
 
   private final EmployeeRepository employeeRepository;
 
@@ -31,12 +37,14 @@ public class EmployeeServiceImpl implements EmployeeService {
             //        .map(emp -> EmployeeConverterUtil.convert(emp))
             .map(EmployeeConverterUtil::convert)
 //            .collect(Collectors.toList());
+            .limit(recordLength)
             .toList();
 
 //    toList returns UnmodifiableList / Immutable List
    /* if (Objects.isNull(employeeDtos)) {
       return List.of();
     }*/
+
     return employeeDtos;
   }
 
