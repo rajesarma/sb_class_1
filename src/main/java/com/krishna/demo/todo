@@ -5,9 +5,18 @@ Mapstruct
 Record, why used --> setters not getters, compare with lombok
 
 if present -->
+Stream.of
+map, orElse, findFirst, findAny, sorted, anyMatch, allMatch, noneMatch, flatMap, limit, skip, distinct, count, sum, average,
+aggregation, max, min,
+map Function by Identity
+terminal operations, intermediate operations,
+Stream.iterate
+lambda expressions
 
 404
-lambda expressions
+
+
+
 
 exception handling in service
 
