@@ -1,9 +1,5 @@
 TODO Explain
 
-ModelMapper
-Mapstruct
-Record, why used --> setters not getters, compare with lombok
-
 if present -->
 Stream.of
 map, orElse, findFirst, findAny, sorted, anyMatch, allMatch, noneMatch, flatMap, limit, skip, distinct, count, sum, average,
@@ -12,12 +8,10 @@ map Function by Identity
 terminal operations, intermediate operations,
 Stream.iterate
 lambda expressions
-
 404
-
-
-
-
 exception handling in service
 
+ModelMapper
+Mapstruct
+Record, why used --> setters not getters, compare with lombok
 swagger / openapi

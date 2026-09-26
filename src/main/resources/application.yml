@@ -1,8 +1,9 @@
 spring:
   application:
     name: KrishnaApplication
-
-# MariaDB Connection Settings
+  profiles:
+    active: prod
+  # MariaDB Connection Settings
   datasource:
     url: jdbc:mariadb://localhost:3306/lakshmi
     username: root
@@ -26,9 +27,23 @@ spring:
 #       dialect: org.hibernate.dialect.Oracle12cDialect
 #       dialect: org.hibernate.dialect.MySQLDialect
        format_sql: true
-
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+#    ssl:
+#      algorithm: TLSv1.2
+#      enabled: true
 #  main:
 #    allow-circular-references: true
+
+employee:
+  rmq-details:
+    exchange: EXG.EMPLOYEE
+    routing-key: EmployeeRk
+    queue-name: Q.EMPLOYEE
 
 server:
   port: 9098

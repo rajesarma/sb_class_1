@@ -1,6 +1,8 @@
 package com.krishna.demo.config;
 
 import com.krishna.demo.model.Employee;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,6 +12,11 @@ public class DemoConfig {
 
   @Value("${emp.age:30}")
   private Integer age;
+
+  /*@Bean
+  public RabbitAdmin rabbitAdmin(ConnectionFactory rabbitConnectionFactory){
+    return new RabbitAdmin(rabbitConnectionFactory);
+  }*/
 
   @Bean
   public Employee employee100Bean() {
